@@ -1,0 +1,26 @@
+{
+  "show": {
+    "id": "tdbs",
+    "name": "This Day, But Stranger",
+    "tagline": "Alex and Jordan dig into history's weirdest 'what ifs' — and rate today as dystopian or utopian.",
+    "hosts": ["Alex", "Jordan"]
+  },
+  "episodes": [
+    {
+      "date": "2026-06-22",
+      "title": "The Day the Map Lied",
+      "teaser": "Alex and Jordan trace a 1920s border dispute that almost rewrote a continent — and speculate on the timeline where it did.",
+      "audio": "public/audio/tdbs/2026-06-22.mp3",
+      "tone": "dystopian",
+      "duration": "24:10"
+    },
+    {
+      "date": "2026-06-21",
+      "title": "A Vote Nobody Wanted",
+      "teaser": "A forgotten referendum, a coin flip of a decision, and the alternate history where it went the other way.",
+      "audio": "public/audio/tdbs/2026-06-21.mp3",
+      "tone": "utopian",
+      "duration": "26:45"
+    }
+  ]
+}

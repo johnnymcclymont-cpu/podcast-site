@@ -1,0 +1,17 @@
+{
+  "show": {
+    "id": "tdbb",
+    "name": "This Day, But Better",
+    "tagline": "The optimist's history podcast — same dates, brighter angle.",
+    "hosts": ["TBD"]
+  },
+  "episodes": [
+    {
+      "date": "2026-06-22",
+      "title": "The Cure Nobody Expected",
+      "teaser": "A side-effect discovery that quietly saved millions of lives.",
+      "audio": "public/audio/tdbb/2026-06-22.mp3",
+      "duration": "22:05"
+    }
+  ]
+}

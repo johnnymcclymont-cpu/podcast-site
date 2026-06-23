@@ -1,0 +1,17 @@
+{
+  "show": {
+    "id": "tdbw",
+    "name": "This Day, But Wrong",
+    "tagline": "Curated oddities from history, hand-picked for maximum 'wait, really?'",
+    "hosts": ["TBD"]
+  },
+  "episodes": [
+    {
+      "date": "2026-06-22",
+      "title": "The Treaty Signed With the Wrong Pen",
+      "teaser": "A clerical error that delayed a war by exactly nine days.",
+      "audio": "public/audio/tdbw/2026-06-22.mp3",
+      "duration": "19:40"
+    }
+  ]
+}

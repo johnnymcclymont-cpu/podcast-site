@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>This Day, But — daily history dispatches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="masthead">
+      <span class="brand">This Day, But —</span>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="show.html?id=tdbs">Stranger</a>
+        <a href="show.html?id=tdbb">Better</a>
+        <a href="show.html?id=tdbw">Wrong</a>
+      </nav>
+    </div>
+    <div class="dateline" id="dateline"></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Three takes on history.<br>Every single day.</h1>
+    <p class="tagline">Same date, three angles: stranger, better, and flatly wrong. Pick a dispatch below or follow all three.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="show-grid" id="show-grid">
+    <!-- filled by JS -->
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    This Day, But — an automated history dispatch, generated daily and delivered via Telegram.
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+document.getElementById("dateline").textContent = formatDateline();
+
+const SHOW_META = {
+  tdbs: { name: "This Day, But Stranger", tag: "Alex and Jordan chase alternate-history what-ifs, and rate today dystopian or utopian." },
+  tdbb: { name: "This Day, But Better", tag: "The optimist's history podcast. Same dates, brighter angle." },
+  tdbw: { name: "This Day, But Wrong", tag: "Curated oddities, hand-picked for maximum \u201cwait, really?\u201d" },
+};
+
+async function renderGrid() {
+  const grid = document.getElementById("show-grid");
+  const ids = ["tdbs", "tdbb", "tdbw"];
+  for (const id of ids) {
+    let latest = null;
+    try {
+      const data = await loadShowData(id);
+      latest = data.episodes && data.episodes[0];
+    } catch (e) {
+      console.warn(e);
+    }
+    const meta = SHOW_META[id];
+    const card = document.createElement("a");
+    card.href = `show.html?id=${id}`;
+    card.className = "show-card";
+    card.style.setProperty("--accent", `var(${SHOWS[id].accentVar})`);
+    card.innerHTML = `
+      <span class="show-name">${meta.name}</span>
+      <span class="show-tag">${meta.tag}</span>
+      ${latest ? `
+        <span class="today-ep">Latest — ${latest.date}</span>
+        <span class="today-title">${latest.title}</span>
+      ` : `<span class="today-ep">No episodes yet</span>`}
+      <span class="enter">Listen</span>
+    `;
+    grid.appendChild(card);
+  }
+}
+renderGrid();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Audio lives in object storage (e.g. Cloudflare R2), not in git
+public/audio/**/*.mp3
+public/audio/**/*.wav
+
+# Node
+node_modules/
+.env
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+*.swp

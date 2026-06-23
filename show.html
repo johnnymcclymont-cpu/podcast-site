@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">This Day, But —</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="masthead">
+      <span class="brand">This Day, But —</span>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="show.html?id=tdbs" id="nav-tdbs">Stranger</a>
+        <a href="show.html?id=tdbb" id="nav-tdbb">Better</a>
+        <a href="show.html?id=tdbw" id="nav-tdbw">Wrong</a>
+      </nav>
+    </div>
+    <div class="dateline" id="dateline"></div>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <h1 id="show-title">Loading…</h1>
+    <p class="tagline" id="show-tagline"></p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="episode-list" id="episode-list">
+    <div class="empty-state">Loading episodes…</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    This Day, But — an automated history dispatch, generated daily and delivered via Telegram.
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+document.getElementById("dateline").textContent = formatDateline();
+
+const params = new URLSearchParams(window.location.search);
+const showId = params.get("id") || "tdbs";
+
+document.getElementById(`nav-${showId}`)?.classList.add("active");
+document.getElementById("hero").style.setProperty("--accent", `var(${SHOWS[showId]?.accentVar || "--brass"})`);
+
+async function render() {
+  const titleEl = document.getElementById("show-title");
+  const tagEl = document.getElementById("show-tagline");
+  const listEl = document.getElementById("episode-list");
+
+  let data;
+  try {
+    data = await loadShowData(showId);
+  } catch (e) {
+    titleEl.textContent = "Show not found";
+    tagEl.textContent = "";
+    listEl.innerHTML = `<div class="empty-state">No data for "${showId}" yet.</div>`;
+    return;
+  }
+
+  document.getElementById("page-title").textContent = `${data.show.name} — This Day, But —`;
+  titleEl.textContent = data.show.name;
+  tagEl.textContent = data.show.tagline;
+  tagEl.style.borderLeft = `3px solid var(${SHOWS[showId].accentVar})`;
+  tagEl.style.paddingLeft = "12px";
+
+  if (!data.episodes || data.episodes.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">No episodes published yet. Check back after the next run.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = data.episodes.map(ep => episodeCardHTML(ep, showId)).join("");
+}
+render();
+</script>
+</body>
+</html>
